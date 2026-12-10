@@ -1,0 +1,49 @@
+﻿# T2 inventory runs, 2026-12-10T18:59:57.3073987+05:30, pi-mono @ 9ad15a24fc34a5516b20041c388ee638dc461d75
+## run A: --prompt evidence/t2-pi-default-prompt-reconstructed.txt --tools evidence/t2-pi-default-tools.json --config settings-defaults.ts --config compaction/compaction.ts --config tools/bash.ts --config tools/truncate.ts
+# Harness inventory
+
+## A1 prompt (strategy)
+- C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt: 280 words, ~502 tokens
+- total prompt words: 280 (Freehand reference: ~200)
+- prescriptive sentences: 1
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:14: - Each edits[].oldText must exactly and uniquely match the original file.
+
+## A2 tools (execution)
+- tool count: 4 (Freehand reference: 1, bash with a model-set timeout)
+- names: read, bash, edit, write
+- schema size: ~8 tokens
+- fixed timeout settings: 1
+  src/core/tools/bash.ts:22: MAX_TIMEOUT_MS = 2
+
+## A3 memory
+- compaction/truncation settings: 0
+exit=0
+## run B: --prompt src/core/system-prompt.ts (raw TS source as prompt)
+# Harness inventory
+
+## A1 prompt (strategy)
+- src/core/system-prompt.ts: 1242 words, ~2684 tokens
+- total prompt words: 1242 (Freehand reference: ~200)
+- prescriptive sentences: 1
+  src/core/system-prompt.ts:233: * Diff the sections the model currently has (replayed from the transcript, so never null)
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+- no --config given: timeouts and compaction were not scanned
+exit=0
+## manual grep the skill's step 2 asks for
+src/core/settings-defaults.ts:11: reserveTokens: 16384,
+src/core/settings-defaults.ts:12: keepRecentTokens: 20000,
+src/core/settings-defaults.ts:15: reserveTokens: 16384,
+src/core/settings-defaults.ts:20: maxRetries: 3,
+src/core/compaction/compaction.ts:128: reserveTokens: 16384,
+src/core/compaction/compaction.ts:129: keepRecentTokens: 20000,
+src/core/compaction/compaction.ts:269: return contextTokens > contextWindow - settings.reserveTokens;
+src/core/tools/truncate.ts:11: export const DEFAULT_MAX_LINES = 2000;
+src/core/tools/truncate.ts:12: export const DEFAULT_MAX_BYTES = 50 * 1024; // 50KB
+src/core/tools/bash.ts:22: const MAX_TIMEOUT_MS = 2_147_483_647;
+src/core/tools/bash.ts:42: timeout: Type.Optional(Type.Number({ description: "Timeout in seconds (optional, no default timeout)" })),

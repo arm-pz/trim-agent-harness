@@ -1,0 +1,29 @@
+# Line spot checks after the app restart, 2026-12-10 ~19:14 IST
+# Re-read via web fetch of the pinned raw files (no clone).
+
+## mini-swe-agent @ 04d809ceab9df28f9adaed044884180159172930
+https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/environments/local.py
+line 16: `timeout: int = 30`                                              -> matches t1-plan row 1
+line 24: `def execute(self, action: dict, cwd: str = "", *, timeout: int | None = None)` -> matches t1-plan row 1 lever note
+
+## pi-mono @ 9ad15a24fc34a5516b20041c388ee638dc461d75
+https://raw.githubusercontent.com/badlogic/pi-mono/9ad15a24fc34a5516b20041c388ee638dc461d75/packages/coding-agent/src/core/settings-defaults.ts
+lines 9-13: compaction { enabled: true, reserveTokens: 16384, keepRecentTokens: 20000 } -> t2-plan row 11
+lines 18-20: retry { enabled: true, maxRetries: 3 }                     -> t2-plan row 15
+line 29: defaultProjectTrust: "ask"                                     -> t2-plan row 16
+lines 61-62: codemode { mode: "on"                                      -> t2-plan "Not seen" note
+
+## kirocrew.json
+sha256 now: 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8 (same as before the run)
+mtime now: 2026-12-10T19:04:38+05:30 (the gateway regenerates this file on start; the app restart at ~19:04 rewrote it with identical content; the tester never wrote it)
+
+## Lean prompt word counts (whitespace split, PowerShell -split '\s+')
+t1-plan.md: 248 (stated 248)
+t2-plan.md: 236 (stated 236)
+
+## Script regex causes of the misses (trim-agent-harness/scripts/harness_inventory.py)
+line 32 TIMEOUT_RE needs a digit right after ':' or '='; Python `timeout: int = 30` has a type between -> missed in local.py/docker.py.
+line 32 TIMEOUT_RE `(\d+(?:\.\d+)?)` stops at '_' -> `2_147_483_647` read as `2` (false hit, and it is a ceiling, not a fixed timeout).
+line 33-34 COMPACT_RE keys lack reserve/keepRecent/max_lines/max_bytes -> pi compaction and truncation constants missed.
+line 26-29 RULE_RE has no "use X instead of"/"use X for" pattern -> pi's four tool-preference rules missed.
+YAML: a --config YAML's prompt templates (system_template/instance_template) are not read as prompt -> run A on default.yaml reported 0 prompt words.

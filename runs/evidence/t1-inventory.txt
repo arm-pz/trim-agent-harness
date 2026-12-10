@@ -1,0 +1,49 @@
+﻿# T1 inventory runs, 2026-12-10T18:59:57.3073987+05:30, mini-swe-agent @ 04d809ceab9df28f9adaed044884180159172930
+## run A: python harness_inventory.py --config src/minisweagent/config/default.yaml
+# Harness inventory
+
+## A1 prompt (strategy)
+- total prompt words: 0 (Freehand reference: ~200)
+- prescriptive sentences: 0
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+exit=0
+## run B: --prompt default.yaml --config default.yaml --config environments/local.py --config agents/default.py
+# Harness inventory
+
+## A1 prompt (strategy)
+- src/minisweagent/config/default.yaml: 770 words, ~1457 tokens
+- total prompt words: 770 (Freehand reference: ~200)
+- prescriptive sentences: 8
+  src/minisweagent/config/default.yaml:5: Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+  src/minisweagent/config/default.yaml:6: Include a THOUGHT section before your command where you explain your reasoning process.
+  src/minisweagent/config/default.yaml:30: Verify your fix works by running your script again
+  src/minisweagent/config/default.yaml:33: Do not combine it with any other command.
+  src/minisweagent/config/default.yaml:37: Every response must contain exactly one action
+  src/minisweagent/config/default.yaml:38: The action must be enclosed in triple backticks
+  src/minisweagent/config/default.yaml:146: Your previous response reached the output token limit (finish_reason={{ finish_reason }}) before you produced a complete action, so it was cut off.
+  src/minisweagent/config/default.yaml:156: Please always provide EXACTLY ONE action in triple backticks, found {{actions|length}} actions.
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+exit=0
+## manual grep the skill's step 2 asks for (timeout/limit constants in code)
+src/minisweagent/agents/default.py:26: step_limit: int = 0
+src/minisweagent/agents/default.py:28: cost_limit: float = 3.0
+src/minisweagent/environments/extra/bubblewrap.py:34: timeout: int = 30
+src/minisweagent/environments/extra/contree.py:40: timeout: int = 100
+src/minisweagent/environments/extra/swerex_docker.py:16: timeout: int = 30
+src/minisweagent/environments/extra/swerex_modal.py:21: timeout: int = 30
+src/minisweagent/environments/docker.py:26: timeout: int = 30
+src/minisweagent/environments/docker.py:36: pull_timeout: int = 120
+src/minisweagent/environments/local.py:16: timeout: int = 30
+src/minisweagent/environments/singularity.py:25: timeout: int = 30

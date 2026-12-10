@@ -1,0 +1,18 @@
+﻿# Validator and script tests, run 2026-12-10T18:59:57.3073987+05:30
+## python C:\Users\abdul\.claude\skills\tune-skill\scripts\check_skill.py trim-agent-harness
+OK    no findings
+
+0 fail, 0 warn (915 description chars, 66 body lines)
+exit=0
+## python ...\skill-creator\scripts\quick_validate.py trim-agent-harness
+Skill is valid!
+exit=0
+## python -m unittest discover -s tests -v
+test_heavy_fixture (test_harness_inventory.InventoryTest.test_heavy_fixture) ... ok
+test_no_input_is_usage_error (test_harness_inventory.InventoryTest.test_no_input_is_usage_error) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+System.Management.Automation.RemoteException
+OK
+exit=0

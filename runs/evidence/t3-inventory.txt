@@ -1,0 +1,20 @@
+﻿# T3 inventory run, 2026-12-10T18:59:57.3073987+05:30
+sha256 before: 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8
+## python harness_inventory.py --config C:\Users\abdul\.kiro\agents\kirocrew.json
+# Harness inventory
+
+## A1 prompt (strategy)
+- kirocrew.json#prompt: 175 words, ~256 tokens
+- total prompt words: 175 (Freehand reference: ~200)
+- prescriptive sentences: 0
+
+## A2 tools (execution)
+- tool count: 17 (Freehand reference: 1, bash with a model-set timeout)
+- names: execute_bash, fs_read, fs_write, code, grep, glob, web_fetch, web_search, introspect, session, report, tool_search, @kirocrew-cron, @kirocrew-core, @kirocrew-computer, @kirocrew-guide, @kirocrew-mate
+- schema size: ~59 tokens
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+exit=0
+sha256 after: 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8
