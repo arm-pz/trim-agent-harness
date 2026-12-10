@@ -1,0 +1,12 @@
+{
+  "prompt": "You are a coding agent. Always read a file before you edit it. Prefer the grep tool over shell search. Follow the Plan, Act, Verify lifecycle on every task. Never run commands longer than needed.",
+  "tools": [
+    {"type": "function", "function": {"name": "read_file"}},
+    {"type": "function", "function": {"name": "edit_file"}},
+    {"type": "function", "function": {"name": "grep"}},
+    {"type": "function", "function": {"name": "bash"}}
+  ],
+  "bash_timeout_s": 30,
+  "auto_compact_threshold": "90%",
+  "max_output_chars": 8192
+}
