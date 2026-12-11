@@ -1,0 +1,54 @@
+﻿# T2 retest inventory, 2026-12-11T16:30:56.9647231+05:30, pi-mono @ 9ad15a24 packages/coding-agent (raw files), skill @ bcc2fce
+## run A: --prompt ../evidence/t2-pi-default-prompt-reconstructed.txt --tools ../evidence/t2-pi-default-tools.json --config settings-defaults.ts compaction.ts bash.ts truncate.ts
+# Harness inventory
+
+## A1 prompt (strategy)
+- C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt: 280 words, ~502 tokens
+- total prompt words: 280 (Freehand reference: ~200)
+- prescriptive sentences: 5
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:11: - Use bash for file operations like ls, rg, find
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:12: - Use read to examine files instead of cat or sed.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:13: - Use edit for targeted changes.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:14: - Each edits[].oldText must exactly and uniquely match the original file.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\t2-pi-default-prompt-reconstructed.txt:15: - Use write only for new files or complete rewrites.
+
+## A2 tools (execution)
+- tool count: 4 (Freehand reference: 1, bash with a model-set timeout)
+- names: read, bash, edit, write
+- schema size: names only, no schemas given (~8 tokens of names)
+- fixed timeout settings: 0
+- timeout ceilings (upper bounds, not presets): 1
+  src/core/tools/bash.ts:22: MAX_TIMEOUT_MS = 2_147_483_647
+
+## A3 memory
+- compaction/truncation settings: 8
+  src/core/settings-defaults.ts:11: reserveTokens: 16384
+  src/core/settings-defaults.ts:12: keepRecentTokens: 20000
+  src/core/settings-defaults.ts:15: reserveTokens: 16384
+  src/core/compaction/compaction.ts:128: reserveTokens: 16384
+  src/core/compaction/compaction.ts:129: keepRecentTokens: 20000
+  src/core/tools/bash.ts:24: STRUCTURED_OUTPUT_MAX_BYTES = 1024
+  src/core/tools/truncate.ts:11: DEFAULT_MAX_LINES = 2000
+  src/core/tools/truncate.ts:12: DEFAULT_MAX_BYTES = 50
+
+exit=0
+## run B: --prompt src/core/system-prompt.ts (raw TS, what step 1 now says not to do)
+# Harness inventory
+
+## A1 prompt (strategy)
+- src/core/system-prompt.ts: 1242 words, ~2684 tokens
+- total prompt words: 1242 (Freehand reference: ~200)
+- prescriptive sentences: 3
+  src/core/system-prompt.ts:125: addRule("Use PowerShell for file operations like listing, searching, and finding files");
+  src/core/system-prompt.ts:127: addRule("Use bash for file operations like ls, rg, find");
+  src/core/system-prompt.ts:233: * Diff the sections the model currently has (replayed from the transcript, so never null)
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+- no --config given: timeouts and compaction were not scanned
+
+exit=0

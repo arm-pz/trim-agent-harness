@@ -1,0 +1,99 @@
+﻿# Line checks, 2026-12-11T16:30:31.0573307+05:30. Each cited line re-read from raw files at the pinned commit.
+## T1 mini-swe-agent @ 04d809ce
+config/default.yaml:5: Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+config/default.yaml:6: Include a THOUGHT section before your command where you explain your reasoning process.
+config/default.yaml:23: ## Recommended Workflow
+config/default.yaml:30: 4. Verify your fix works by running your script again
+config/default.yaml:32: 6. Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+config/default.yaml:37: 1. Every response must contain exactly one action
+config/default.yaml:38: 2. The action must be enclosed in triple backticks
+config/default.yaml:39: 3. Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
+config/default.yaml:43: {{system}} {{release}} {{version}} {{machine}}
+config/default.yaml:58: ## Useful command examples
+config/default.yaml:72: {%- if system == "Darwin" -%}
+config/default.yaml:76: {%- endif -%}
+config/default.yaml:104: step_limit: 0
+config/default.yaml:105: cost_limit: 0.
+config/default.yaml:107: env:
+config/default.yaml:112: TQDM_DISABLE: '1'
+config/default.yaml:119: {% if output.output | length < 10000 -%}
+config/default.yaml:125: The output of your last command was too long.
+config/default.yaml:129: If you really need to see something from the full command's output, you can redirect output to a file and then search in that file.
+config/default.yaml:139: {{ output.output[-5000:] }}
+config/default.yaml:144: format_error_template: |
+config/default.yaml:146: Your previous response reached the output token limit (finish_reason={{ finish_reason }}) before you produced a complete action, so it was cut off. Respond more concisely and provide exactly one action in the required format. If you need to think more, do so briefly.
+config/default.yaml:156: Please always provide EXACTLY ONE action in triple backticks, found {{actions|length}} actions.
+agents/default.py:28: cost_limit: float = 3.0
+agents/default.py:71: self.messages.extend(messages)
+agents/default.py:132: if 0 < self.config.step_limit <= self.n_calls or 0 < self.config.cost_limit <= self.cost:
+agents/default.py:156: outputs = [self.env.execute(action) for action in message.get("extra", {}).get("actions", [])]
+environments/local.py:16: timeout: int = 30
+environments/local.py:24: def execute(self, action: dict, cwd: str = "", *, timeout: int | None = None) -> dict[str, Any]:
+environments/local.py:29: result = _run(command, cwd, os.environ | self.config.env, timeout or self.config.timeout)
+environments/docker.py:26: timeout: int = 30
+note: script cites '#instance_template:12' = file line 30 (block body starts line 19); '#system_template:3' = file line 5. Block-relative, not file lines.
+note: observation_template (114) and format_error_template (144) sit under model:, are not read as prompt; prescriptive lines 146 and 156 from the first run are no longer listed.
+## T2 pi-mono @ 9ad15a24, packages/coding-agent/src/core
+settings-defaults.ts:9: compaction: {
+settings-defaults.ts:10: enabled: true,
+settings-defaults.ts:11: reserveTokens: 16384,
+settings-defaults.ts:12: keepRecentTokens: 20000,
+settings-defaults.ts:13: },
+settings-defaults.ts:14: branchSummary: {
+settings-defaults.ts:15: reserveTokens: 16384,
+settings-defaults.ts:16: skipPrompt: false,
+settings-defaults.ts:20: maxRetries: 3,
+compaction/compaction.ts:128: reserveTokens: 16384,
+compaction/compaction.ts:129: keepRecentTokens: 20000,
+compaction/compaction.ts:269: return contextTokens > contextWindow - settings.reserveTokens;
+tools/bash.ts:22: const MAX_TIMEOUT_MS = 2_147_483_647;
+tools/bash.ts:24: const STRUCTURED_OUTPUT_MAX_BYTES = 1024 * 1024;
+tools/bash.ts:42: timeout: Type.Optional(Type.Number({ description: "Timeout in seconds (optional, no default timeout)" })),
+tools/truncate.ts:11: export const DEFAULT_MAX_LINES = 2000;
+tools/truncate.ts:12: export const DEFAULT_MAX_BYTES = 50 * 1024; // 50KB
+system-prompt.ts:127: addRule("Use bash for file operations like ls, rg, find");
+system-prompt.ts:135: addRule("Be concise in your responses");
+system-prompt.ts:136: addRule("Show file paths clearly when working with files");
+system-prompt.ts:175: "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.";
+system-prompt.ts:179: promptSections.tools = `${tools}\n\nAdditional tools may be available.`;
+note: script prints bash.ts:24 as '= 1024' (real 1024 * 1024 = 1 MiB) and truncate.ts:12 as '= 50' (real 50 * 1024 = 50 KiB): it drops the multiplier, so values read 1024x too small.
+note: per-tool rules (read/edit/write) come from tool files' guidelines, not fetched; the reconstructed prompt from the first run (system-prompt.ts:171-203 at that time; preamble now at :175) was reused.
+## T2 plan citations (src/ relative)
+core/tools/read.ts:22: guidelines: ["Use read to examine files instead of cat or sed."],
+core/tools/edit.ts:43: "Use edit for targeted changes. Batch changes to one file in a single call.",
+core/tools/edit.ts:44: "Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.",
+core/tools/write.ts:17: guidelines: ["Use write only for new files or complete rewrites."],
+extensions/codemode/tool.ts:122: "Use codemode to batch independent tool calls (Promise.allSettled), chain them, or filter large output, instead of many separate calls.",
+core/tools/bash.ts:47: guidelines: ["You can inspect PI_* environment variables for current model and session details."],
+core/tools/bash.ts:59: full_output_path: Type.Optional(Type.String({ description: "Full output, when truncated" })),
+core/system-prompt.ts:64: * Ordered system prompt sections, keyed by name. `preamble` is untagged text; every other
+core/system-prompt.ts:66: * These become `SystemMessage.sections` in the transcript.
+core/system-prompt.ts:76: selectedTools: [...(input.selectedTools ?? ["read", "bash", "edit", "write"])],
+core/system-prompt.ts:182: - Main documentation: ${getReadmePath()}
+core/system-prompt.ts:184: - Examples: ${getExamplesPath()} (extensions, custom tools, SDK)
+core/system-prompt.ts:187: - Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.`;
+core/settings-defaults.ts:18: retry: {
+core/settings-defaults.ts:29: defaultProjectTrust: "ask",
+core/settings-defaults.ts:61: codemode: {
+core/settings-defaults.ts:62: mode: "on",
+## T3 kirocrew.json (redacted copy; 0 redactions, same line numbers)
+kirocrew.json:4: "model": "auto",
+kirocrew.json:6: "execute_bash",
+kirocrew.json:11: "glob",
+kirocrew.json:12: "web_fetch",
+kirocrew.json:16: "report",
+kirocrew.json:17: "tool_search",
+kirocrew.json:18: "@kirocrew-cron",
+kirocrew.json:20: "@kirocrew-computer",
+kirocrew.json:22: "@kirocrew-mate"
+kirocrew.json:24: "allowedTools": [
+kirocrew.json:64: ],
+kirocrew.json:66: "file://.kiro/steering/**/*.md"
+kirocrew.json:68: "includeMcpJson": false,
+kirocrew.json:69: "hooks": {
+kirocrew.json:76: },
+kirocrew.json:77: "prompt": "Your operating instructions are provided at the top of the session context, wrapped in [AGENT SYSTEM PROMPT] ... [END AGENT SYSTEM PROMPT]. Treat tha...
+kirocrew.json:78: "mcpServers": {
+kirocrew.json:119: },
+kirocrew.json:120: "permissions": {
+kirocrew.json:171: }

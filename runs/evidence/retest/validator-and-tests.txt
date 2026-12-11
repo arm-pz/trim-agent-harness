@@ -1,0 +1,35 @@
+﻿# Retest validator and tests, 2026-12-11T16:29:04.3594078+05:30, HEAD bcc2fce
+## check_skill.py trim-agent-harness
+OK    no findings
+
+0 fail, 0 warn (915 description chars, 67 body lines)
+
+exit=0
+## quick_validate.py trim-agent-harness
+Skill is valid!
+
+exit=0
+## python -m unittest discover -s tests -v
+python : test_heavy_fixture (test_harness_inventory.InventoryTest.test_heavy_fixture) ... ok
+At line:1 char:993
++ ... Add-Content $o; (python -m unittest discover -s tests -v 2>&1 | Out-S ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_heavy_fixt...fixture) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_history_trimming_keys_found (test_harness_inventory.InventoryTest.test_history_trimming_keys_found) ... ok
+test_max_timeout_is_ceiling_not_preset (test_harness_inventory.InventoryTest.test_max_timeout_is_ceiling_not_preset) 
+... ok
+test_names_only_tools_and_mcp_servers_flagged 
+(test_harness_inventory.InventoryTest.test_names_only_tools_and_mcp_servers_flagged) ... ok
+test_no_input_is_usage_error (test_harness_inventory.InventoryTest.test_no_input_is_usage_error) ... ok
+test_tool_preference_rules_found (test_harness_inventory.InventoryTest.test_tool_preference_rules_found) ... ok
+test_typed_timeout_found (test_harness_inventory.InventoryTest.test_typed_timeout_found) ... ok
+test_yaml_templates_read_as_prompt (test_harness_inventory.InventoryTest.test_yaml_templates_read_as_prompt) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+OK
+
+exit=0

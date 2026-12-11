@@ -1,0 +1,39 @@
+﻿# T3 retest inventory, 2026-12-11T16:32:52.6348527+05:30, skill @ bcc2fce
+source C:\Users\abdul\.kiro\agents\kirocrew.json sha256 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8 (same as first run); copy redacted: 0 secret-like values found
+## python harness_inventory.py --config t3-kirocrew.redacted.json
+# Harness inventory
+
+## A1 prompt (strategy)
+- total prompt words: 0 (Freehand reference: ~200)
+- prescriptive sentences: 0
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+
+exit=0
+sha256 after: 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8
+note: run above used a copy written by Windows PowerShell 5.1 Set-Content -Encoding utf8, which adds a UTF-8 BOM (bytes 239 187 191). The script then reports 0 prompt words and 0 tools with exit 0 and no warning: json.loads fails and the error is swallowed (harness_inventory.py:138-139).
+## run B: same copy rewritten without BOM, --config t3-kirocrew.redacted.json
+# Harness inventory
+
+## A1 prompt (strategy)
+- t3-kirocrew.redacted.json#prompt: 175 words, ~256 tokens
+- total prompt words: 175 (Freehand reference: ~200)
+- prescriptive sentences: 0
+
+## A2 tools (execution)
+- tool count: 17 (Freehand reference: 1, bash with a model-set timeout)
+- names: execute_bash, fs_read, fs_write, code, grep, glob, web_fetch, web_search, introspect, session, report, tool_search, @kirocrew-cron, @kirocrew-core, @kirocrew-computer, @kirocrew-guide, @kirocrew-mate
+- MCP server entries: 5 (@kirocrew-cron, @kirocrew-core, @kirocrew-computer, @kirocrew-guide, @kirocrew-mate); each holds many tools, not counted
+- schema size: names only, no schemas given (~59 tokens of names)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+
+exit=0
+sha256 of original after all runs: 4BDBB7401C673C02E47FE7B61ACA01875F16D2BD10E40AA5AF5F0246AA080BC8

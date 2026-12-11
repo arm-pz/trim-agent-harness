@@ -1,0 +1,50 @@
+﻿# T1 retest inventory, 2026-12-11T16:29:27.0483198+05:30, mini-swe-agent @ 04d809ce (raw files), skill @ bcc2fce
+## run A: --config src/minisweagent/config/default.yaml
+# Harness inventory
+
+## A1 prompt (strategy)
+- src/minisweagent/config/default.yaml#system_template: 80 words, ~136 tokens
+- src/minisweagent/config/default.yaml#instance_template: 358 words, ~608 tokens
+- total prompt words: 438 (Freehand reference: ~200)
+- prescriptive sentences: 6
+  src/minisweagent/config/default.yaml#system_template:3: Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+  src/minisweagent/config/default.yaml#system_template:4: Include a THOUGHT section before your command where you explain your reasoning process.
+  src/minisweagent/config/default.yaml#instance_template:12: Verify your fix works by running your script again
+  src/minisweagent/config/default.yaml#instance_template:15: Do not combine it with any other command.
+  src/minisweagent/config/default.yaml#instance_template:19: Every response must contain exactly one action
+  src/minisweagent/config/default.yaml#instance_template:20: The action must be enclosed in triple backticks
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 1
+  src/minisweagent/config/default.yaml:119: length < 10000
+
+exit=0
+## run B: --config default.yaml --config environments/local.py --config agents/default.py
+# Harness inventory
+
+## A1 prompt (strategy)
+- src/minisweagent/config/default.yaml#system_template: 80 words, ~136 tokens
+- src/minisweagent/config/default.yaml#instance_template: 358 words, ~608 tokens
+- total prompt words: 438 (Freehand reference: ~200)
+- prescriptive sentences: 6
+  src/minisweagent/config/default.yaml#system_template:3: Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+  src/minisweagent/config/default.yaml#system_template:4: Include a THOUGHT section before your command where you explain your reasoning process.
+  src/minisweagent/config/default.yaml#instance_template:12: Verify your fix works by running your script again
+  src/minisweagent/config/default.yaml#instance_template:15: Do not combine it with any other command.
+  src/minisweagent/config/default.yaml#instance_template:19: Every response must contain exactly one action
+  src/minisweagent/config/default.yaml#instance_template:20: The action must be enclosed in triple backticks
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 1
+  src/minisweagent/environments/local.py:16: timeout: int = 30
+
+## A3 memory
+- compaction/truncation settings: 1
+  src/minisweagent/config/default.yaml:119: length < 10000
+
+exit=0
