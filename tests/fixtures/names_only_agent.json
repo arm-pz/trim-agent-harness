@@ -1,0 +1,5 @@
+{
+  "name": "pointer-agent",
+  "prompt": "Your instructions arrive at run time in the first user turn.",
+  "tools": ["execute_bash", "fs_read", "@kirocrew-core", "@kirocrew-cron"]
+}

@@ -1,0 +1,18 @@
+# Shaped like mini-swe-agent config/default.yaml.
+agent:
+  system_template: |
+    You are a helpful assistant that can interact with a computer.
+    Your response must contain exactly ONE bash code block.
+  instance_template: |
+    Please solve this issue: {{task}}
+  step_limit: 0
+environment:
+  env:
+    PAGER: cat
+model:
+  observation_template: |
+    {%- if output.output | length < 10000 -%}
+    {{ output.output }}
+    {%- else -%}
+    Output too long.
+    {%- endif -%}

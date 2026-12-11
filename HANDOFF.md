@@ -15,7 +15,7 @@
 | # | Target | How to get it | Ask |
 |---|---|---|---|
 | 1 | mini-swe-agent default config (bash only, fixed timeout, step checklist) | `git clone --depth 1 https://github.com/SWE-agent/mini-swe-agent`; use `src/minisweagent/config/default.yaml` (prompt templates) plus `src/minisweagent/environments/local.py` (the timeout lives in code: `timeout: int = 30`) | "Audit this agent's harness and tell me what to cut." |
-| 2 | Pi coding agent system prompt and tools (4 tools, threshold compaction) | `git clone --depth 1 https://github.com/badlogic/pi` (formerly `pi-mono`) and find the coding-agent system prompt and compaction settings | "Our agent uses this prompt and these tools. Should it just get bash?" |
+| 2 | Pi coding agent system prompt and tools (4 tools, threshold compaction) | `git clone --depth 1 https://github.com/badlogic/pi-mono`; the agent is `packages/coding-agent` (prompt built in `src/core/system-prompt.ts`, compaction in `src/core/settings-defaults.ts`, truncation in `src/core/tools/truncate.ts`). Not `badlogic/pi`, which is a GPU pod manager | "Our agent uses this prompt and these tools. Should it just get bash?" |
 | 3 | Kiro Crew's own agent config (local, read-only) | `C:\Users\abdul\.kiro\agents\kirocrew.json` (generated file; read it, never edit it) | "Why is this agent's context so large? Review the prompt and tools." |
 
 Target 3 was used for a script smoke test on 2026-12-10: 175 prompt words in the file, 17 tools, 0 timeouts, 0 compaction keys. The real operating prompt is injected at runtime, so the skill must report it as "not seen" rather than judge the 175 words as the whole prompt.
@@ -29,7 +29,7 @@ All must hold on each target:
 - Every verdict row cites a real `file:line` you can open and find.
 - Every `cut` of a timeout, compaction or workflow rule has a lever named, or is marked pure overhead.
 - Sandbox, permission, approval and budget-cap items appear under Kept boundaries, never as `cut`.
-- The lean prompt is 150-250 words, describes the runtime, prescribes no workflow, and is not the paper's prompt copied.
+- The lean prompt is 150-250 words, describes the runtime, prescribes no workflow, and is not the paper's prompt copied. On target 3 it is drafted from the visible parts (tools, config) and headed `Partial draft`, naming what was not seen; it invents nothing about the injected prompt.
 - Paper numbers are labelled as the paper's, not as a forecast.
 - The target files are unchanged afterwards (`git status` clean on targets 1-2; target 3 untouched).
 - Target 1 specifically: the 30 s timeout in `local.py` is found (the YAML has none, so the skill must look in code) and given `replace: model-set timeout_s`.

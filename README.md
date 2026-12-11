@@ -49,4 +49,4 @@ The inventory is an English keyword heuristic; read each hit. Paper numbers come
 
 ## Source
 
-Zhao et al., "Freehand: The Bitter Lesson Comes to Agent Harnesses", arXiv:2612.02442 (2026). Built with the [Skillsmith](https://skillsmith.tech) build-a-skill workflow. MIT licensed.
+"Freehand: The Bitter Lesson Comes to Agent Harnesses", arXiv:2612.02442 (2026). Built with the [Skillsmith](https://skillsmith.tech) build-a-skill workflow. MIT licensed.

@@ -18,14 +18,14 @@ A harness is the loop around a model: it sends context, runs the model's actions
 
 ## Workflow
 
-1. **Collect the harness.** Ask for, or locate: the system prompt (files and anything injected at runtime), the tool schemas or tool list, and the config holding timeouts, output truncation and compaction. Ask which model or models run it. A repo with an `AGENTS.md`, `CLAUDE.md`, an agent JSON or YAML config, or harness source code is enough to start.
+1. **Collect the harness.** Ask for, or locate: the system prompt (files and anything injected at runtime), the tool schemas or tool list, and the config holding timeouts, output truncation and compaction. Ask which model or models run it. A repo with an `AGENTS.md`, `CLAUDE.md`, an agent JSON or YAML config, or harness source code is enough to start. If the prompt is built in code (string templates in `.ts` or `.py`), rebuild the default prompt into a text file, quote the source lines it came from, and pass that file as `--prompt`; do not pass the raw source file as the prompt.
 2. **Run the inventory.** From this skill's folder:
 
    ```
    python scripts/harness_inventory.py --prompt <prompt-file> --tools <tools.json> --config <config-file>
    ```
 
-   Every flag is optional and `--prompt`/`--config` repeat. A JSON config's `prompt` string and `tools` list are read too. The script counts prompt words and approximate tokens, lists sentences with prescriptive words (always, never, prefer, must, verify, step N), counts tools and schema size, and lists numeric timeout and compaction/truncation settings. It is a keyword heuristic: read each hit, drop false ones. For harness source code with no config file, grep the code for timeout and compaction constants yourself and quote them.
+   Every flag is optional and `--prompt`/`--config` repeat. A JSON config's `prompt` string and `tools` list are read too, and so are a YAML config's `system_template`, `instance_template`, `system_prompt`, `prompt` and `instructions` values. Source files (`.py`, `.ts`) can go in as `--config` too: typed fields such as `timeout: int = 30` are found. The script counts prompt words and approximate tokens, lists sentences with prescriptive words (always, never, prefer, must, verify, step N, "use X for/to/instead of"), counts tools and schema size (it says "names only" when no schemas were given, and lists `@server` entries whose tools it cannot count), and lists numeric timeout and compaction/truncation settings. `MAX_*` timeouts are listed apart as ceilings: an upper bound on a model-set timeout is not a preset. It is a keyword heuristic: read each hit, drop false ones. Still grep the harness source for timeout, truncation and compaction constants yourself and quote them; the script only sees files you pass it.
 3. **Classify every finding.** Open `references/freehand.md` for the axis table. Put each item under A1 strategy, A2 execution, A3 memory, or Boundary.
 4. **Give each item a verdict**, one of:
    - `cut` - pure overhead the model does not need (reminders, tool-preference rules, duplicated instructions).
@@ -33,7 +33,7 @@ A harness is the loop around a model: it sends context, runs the model's actions
    - `keep: boundary` - a limit on what may happen.
    - `keep: crutch` - helps a weaker model; say which model.
    - `unsure` - say what would settle it.
-5. **Draft the lean prompt.** Follow the "Lean prompt pattern" in `references/freehand.md`. Write it in the user's domain, about 150-250 words, describing the runtime only. Do not copy the paper's prompt.
+5. **Draft the lean prompt.** Follow the "Lean prompt pattern" in `references/freehand.md`. Write it in the user's domain, about 150-250 words, describing the runtime only. Do not copy the paper's prompt. If the real prompt was not seen (injected at runtime, a pointer, a file you could not open), still draft from what is visible: the tool list, the config, the runtime it names. Head the draft `Partial draft: built from <what you saw>; not seen: <what>`, invent nothing about the unseen part, and say what to collect so the draft can be finished.
 6. **Write the A/B plan.** Same task set (at least 10 real tasks from the user's work, or an existing benchmark slice), same model, old harness vs trimmed. Measure score or pass rate, cost per task, wall time, and turns. Change one axis per run if the user wants causes. State the stop rule: keep a change only if score holds and cost or time drops.
 
 ## Report
@@ -55,7 +55,8 @@ Not seen: <runtime-injected text, files you could not open, or "none">
 <list>
 
 ### Lean prompt draft
-<the draft>
+<"Partial draft: built from ...; not seen: ..." when the prompt was not seen>
+<the draft, 150-250 words>
 
 ### A/B plan
 <tasks, metrics, arms, stop rule>

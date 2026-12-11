@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - 2026-12-11
+
+- Script: typed timeouts (`timeout: int = 30`), `_` digit separators, `MAX_*` timeouts listed as ceilings, history-trimming keys (`reserve`, `keepRecent`, `max_lines`, `max_bytes`, `max_tokens`, Jinja `length <`), tool-preference rules (`use X for/to/instead of`), YAML prompt templates, names-only tool lists and `@server` entries.
+- SKILL.md: partial lean prompt when the real prompt is not seen; rebuild code-built prompts; step 2 updated.
+- HANDOFF.md: pi repo is `badlogic/pi-mono`; target 3 word-count bullet. Paper cited by title.
+- Script tests: 8 run, 8 pass. See `runs/FIX-NOTES.md`.
+
 ## 0.1.0 - 2026-12-10
 
 - First release candidate (not published). Skill `trim-agent-harness`, reference `freehand.md`, script `harness_inventory.py`.

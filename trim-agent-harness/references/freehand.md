@@ -1,6 +1,6 @@
 # Freehand: what the paper found, in the form the audit needs
 
-Source: Zhao et al., "Freehand: The Bitter Lesson Comes to Agent Harnesses", arXiv:2612.02442, Dec 2026. [abs](https://arxiv.org/abs/2612.02442) · [HTML](https://arxiv.org/html/2612.02442). Everything below is paraphrased from the paper; numbers are the paper's, not measured by this skill. Content was rephrased for compliance with licensing restrictions.
+Source: "Freehand: The Bitter Lesson Comes to Agent Harnesses", arXiv:2612.02442, Dec 2026. [abs](https://arxiv.org/abs/2612.02442) · [HTML](https://arxiv.org/html/2612.02442). Everything below is paraphrased from the paper; numbers are the paper's, not measured by this skill. Content was rephrased for compliance with licensing restrictions.
 
 Open this file at step 3 (classify) and step 5 (draft the lean prompt) of SKILL.md.
 
