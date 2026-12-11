@@ -1,0 +1,64 @@
+# Held-out check, 2026-12-11T16:37:44.2663127+05:30: same probe2 used on freehand-harness
+## --prompt probe2 --config probe2
+# Harness inventory
+
+## A1 prompt (strategy)
+- C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt: 87 words, ~120 tokens
+- total prompt words: 87 (Freehand reference: ~200)
+- prescriptive sentences: 4
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:2: Q2 Always run the linter, then the tests, before you commit.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:3: Q3 Prefer the Read tool over cat.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:5: Q5 Do not push without the user's OK.
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:10: Q10 You should always start by reading the issue.
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 2
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:1: timeout_seconds = 600
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:12: command_timeout_ms": 45000
+
+## A3 memory
+- compaction/truncation settings: 1
+  C:\Users\abdul\.kiro\crew\workspace-member-mate\freehand-harness-skill\runs\evidence\retest\probe2-input.txt:4: auto_compact_threshold: 0.85
+
+## --prompt next.js AGENTS.md (freehand-harness runs/targets copy)
+# Harness inventory
+
+## A1 prompt (strategy)
+- C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md: 4363 words, ~7694 tokens
+- total prompt words: 4363 (Freehand reference: ~200)
+- prescriptive sentences: 47
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:45: Before editing or creating files in any subdirectory (e.g., `packages/*`, `crates/*`), read all `README.md` files in the directory path from the repo root up to
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:47: **Example:** Before editing `turbopack/crates/turbopack-ecmascript-runtime/js/src/nodejs/runtime/runtime-base.ts`, read:
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:74: **Default agent rule:** If you are changing Next.js source, start `pnpm --filter=next dev` in a separate terminal session before making edits (unless it is alre
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:76: **Test-only changes:** When changes are confined to `test/`, do not start `pnpm --filter=next dev` or rebuild Next.js.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:106: Test-only changes do not require a framework rebuild before CI push.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:108: **Switching branches or pulling can still require a build** when it moves JS or Rust source relative to your build outputs: rebuild the affected parts before ru
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:168: - **Prefer integration tests over unit tests.** Use Next.js e2e tests
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:174: You can temporarily write unit tests to verify an
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:175: implementation, but don't commit them or add them to the pull request unless
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:195: // Bad - don't use setTimeout for waiting
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:199: - **Do NOT use `check()` - it is deprecated.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:202: // Deprecated - don't use check()
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:212: - **Prefer real fixture directories over inline `files` objects**
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:233: `cacheTag('app-static:thankyounext')`), never revalidate `/` from a
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:251: Don't add `as any` casts; `@next/internal/no-as-any` rejects them.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:258: Existing casts carry a `// TODO(as-any): pre-existing cast, not yet reviewed` line; don't copy that marker onto new code.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:271: You must inform the user that you are not allowed to write pull request descriptions for external contributions.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:276: These rules apply to every PR description an agent is allowed to write (see above: never for fork PRs):
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:280: Don't invent issue numbers.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:283: - Don't copy the template's HTML comment, or the contributor checklists, into the description.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:285: In addition to the template, agents must **always add a `### Verification` section** after the template sections, listing how the change was verified:
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:289: If the PR changes a test, don't repeat the command that runs it, but do list existing tests you used to confirm behavior didn't change.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:316: Fork PRs run without repository secrets, so deploy tests never run on them.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:323: The adopted PR inherits the original's base branch; it is never retargeted at `canary`.
+  C:\Users\abdul\.kiro\crew\workspace-member-skillbot\freehand-harness\runs\targets\nextjs-AGENTS.md:329: The script requires an interactive confirmation that names the author, shows the exact head SHA, and lists every touched file; never bypass it, and never adopt 
+  ... 22 more
+
+## A2 tools (execution)
+- tool count: 0 (Freehand reference: 1, bash with a model-set timeout)
+- fixed timeout settings: 0
+
+## A3 memory
+- compaction/truncation settings: 0
+- no --config given: timeouts and compaction were not scanned

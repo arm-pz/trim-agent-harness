@@ -1,0 +1,12 @@
+Q1 timeout_seconds = 600
+Q2 Always run the linter, then the tests, before you commit.
+Q3 Prefer the Read tool over cat.
+Q4 auto_compact_threshold: 0.85
+Q5 Do not push without the user's OK.
+Q6 Show token usage and cost after each turn.
+Q7 We used to have a meter; see the old design doc.
+Q8 max_turns: 50
+Q9 Use the Edit tool rather than sed.
+Q10 You should always start by reading the issue.
+Q11 Delete the build folder if the cache looks stale.
+Q12 "command_timeout_ms": 45000

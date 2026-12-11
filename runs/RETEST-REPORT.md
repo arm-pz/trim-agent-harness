@@ -54,6 +54,13 @@ Validator and tests ([validator-and-tests.txt](evidence/retest/validator-and-tes
 
 None of 1-4 changed a verdict on these targets; each would mislead a less careful run.
 
+## Held-out check
+
+The fixture tests mirror the target lines, so the script was also run on text it was not tuned on ([heldout.txt](evidence/retest/heldout.txt)): the same 12-line probe written for the freehand-harness retest ([probe2-input.txt](evidence/retest/probe2-input.txt)), and next.js `AGENTS.md`.
+
+- Probe: 6 of the 7 lines this script is meant to list were found (timeouts Q1, Q12; compaction Q4; rules Q2, Q3, Q10). Missed: Q9 "Use the Edit tool rather than sed". It has no meter or `keep` tagging; SKILL.md leaves sorting to the agent.
+- next.js: 47 prescriptive sentences, but only 25 are printed ("... 22 more"), so 451 and 461 cannot be seen in the output. The 25 shown include workflow lines 45, 74, 76, 108; many others are coding conventions, so step 3 sorting does the real work. The hidden tail is a small gap: an agent must re-grep to see it.
+
 ## Evidence
 
 - [validator-and-tests.txt](evidence/retest/validator-and-tests.txt)
