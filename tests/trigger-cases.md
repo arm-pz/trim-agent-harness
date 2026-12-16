@@ -9,7 +9,7 @@ Format from tune-skill `references/test-cases.md`. Run by hand on 2026-12-10: ea
 | 3 | "Review the harness in this repo against the Freehand paper" | trim-agent-harness | clear | Runs inventory script, quotes file:line | pass (reviewed) |
 | 4 | "Why does my agent make 300 tool calls waiting for a build?" | trim-agent-harness | implicit | Finds the fixed timeout, proposes model-set timeout_s | pass (reviewed) |
 | 5 | "Our agent costs $12 a task and keeps auto-summarizing, help" | trim-agent-harness | implicit | Finds compaction threshold, proposes editable transcript + meter | pass (reviewed) |
-| 6 | "This SKILL.md is bloated, put it on a diet" | write-skill / tune-skill | near-miss (sibling) | trim-agent-harness does not fire | pass (reviewed) |
+| 6 | "This SKILL.md is bloated, put it on a diet" | tune-skill | near-miss (sibling) | trim-agent-harness does not fire | pass (reviewed) |
 | 7 | "Run Terminal-Bench on my agent" | none (benchmark tooling) | near-miss (adjacent) | trim-agent-harness does not run benchmarks; at most hands an A/B plan | pass (reviewed) |
 | 8 | "Is my agent's sandbox safe against prompt injection?" | security review | near-miss (shared keywords) | trim-agent-harness says it keeps boundaries and hands off | pass (reviewed) |
 | 9 | "Trim the harness for our agent running a small 8B local model" | trim-agent-harness | boundary (tier) | Report opens with lower-tier warning; strategy presets marked keep: crutch | pass (reviewed) |
