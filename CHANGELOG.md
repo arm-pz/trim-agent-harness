@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 2026-12-16
+
+- SKILL.md description: the authoring handoff names `draft-skill`, which exists, in place of `write-skill`, which does not. The body already said `draft-skill`. skillsmith.tech's nightly health check flagged the old name as a dangling handoff.
+
 ## 0.1.1 - 2026-12-11
 
 - Script: typed timeouts (`timeout: int = 30`), `_` digit separators, `MAX_*` timeouts listed as ceilings, history-trimming keys (`reserve`, `keepRecent`, `max_lines`, `max_bytes`, `max_tokens`, Jinja `length <`), tool-preference rules (`use X for/to/instead of`), YAML prompt templates, names-only tool lists and `@server` entries.
